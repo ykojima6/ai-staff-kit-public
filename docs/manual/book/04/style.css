@@ -1,0 +1,543 @@
+/* 同梱の使用字形版フォント。見出しは明朝、本文はゴシック。 */
+@font-face {
+  font-family: n;
+  src: url(noto.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: s;
+  src: url(mincho.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f0e6;
+  color: #1f3a5f;
+  font:
+    500 18px/1.85 n,
+
+    sans-serif;
+  line-break: strict;
+}
+header,
+section,
+.hero,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 max(7%, (100% - 1240px)/2);
+  gap: 5%;
+}
+header {
+  height: 94px;
+  font-size: 23px;
+}
+svg {
+  vertical-align: middle;
+  margin-right: 0.4em;
+}
+a,
+button {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: #1f3a5f;
+  padding: 16px 34px;
+  border-radius: 4px;
+  font: 700 18px n;
+  border: none;
+}
+header a {
+  font-size: 16px;
+  padding: 13px 28px;
+}
+a:hover {
+  background: #a13d16;
+}
+b {
+  color: #b8501f;
+  letter-spacing: 0.06em;
+}
+h1,
+h2 {
+  font:
+    400 clamp(56px, 5.8vw, 92px)/1.25 s,
+
+    serif;
+  margin: 22px 0;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: clamp(30px, 3vw, 50px);
+  line-height: 1.45;
+}
+p {
+  margin: 18px 0;
+}
+.hero {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+.hero img {
+  width: 51%;
+}
+.hero p {
+  font-size: 21px;
+}
+.hero a {
+  margin-top: 15px;
+  background: #b8501f;
+}
+.hero a:hover {
+  background: #1f3a5f;
+}
+section {
+  padding-block: 95px;
+}
+section > div {
+  width: 48%;
+}
+.offer {
+  background: #1f3a5f;
+  color: white;
+  padding-block: 52px;
+}
+.offer b,
+.offer span {
+  color: #ffba7c;
+}
+.offer h2 {
+  margin: 8px 0;
+}
+.offer strong {
+  font-size: 22px;
+}
+.offer p {
+  margin: 8px 0;
+}
+.about {
+  background: #fff;
+}
+.about svg {
+  width: 40%;
+}
+#contact {
+  align-items: flex-start;
+}
+#contact > div:first-child strong {
+  font-size: 36px;
+}
+.demo {
+  background: white;
+  padding: 36px;
+}
+.demo p {
+  font-size: 15px;
+}
+.demo strong {
+  font-size: 22px;
+}
+label {
+  display: block;
+  margin: 16px 0;
+  font-size: 16px;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #9aaab2;
+  font: 16px n;
+  resize: none;
+}
+button {
+  background: #566878;
+  width: 100%;
+}
+footer {
+  background: #1f3a5f;
+  color: white;
+  padding-block: 36px;
+  font-size: 16px;
+}
+@media (max-width: 900px) {
+  header,
+  section,
+  .hero,
+  footer {
+    padding-inline: 6%;
+  }
+  header {
+    height: 74px;
+    font-size: clamp(13px, 4vw, 20px);
+  }
+  header a {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .hero,
+  section,
+  footer {
+    display: block;
+    padding-block: 42px;
+  }
+  .hero {
+    padding-top: 26px;
+    padding-bottom: 0;
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    margin: 34px auto 0;
+    max-width: 520px;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .hero a {
+    margin-top: 4px;
+  }
+  h1 {
+    font-size: clamp(42px, 12.6vw, 68px);
+    margin: 14px 0;
+  }
+  h2 {
+    font-size: clamp(25px, 7vw, 39px);
+    margin: 14px 0;
+  }
+  section > div {
+    width: 100%;
+  }
+  .offer strong {
+    font-size: clamp(13px, 4vw, 20px);
+  }
+  .about svg {
+    width: 76%;
+    display: block;
+    margin: 0 auto 22px;
+  }
+  .demo {
+    padding: 21px;
+    margin-top: 32px;
+  }
+  footer {
+    font-size: 14px;
+  }
+  small {
+    display: block;
+    margin-top: 8px;
+  }
+}
+p,
+blockquote,
+h3 {
+  text-wrap: pretty;
+}
+h2,
+h3 {
+  text-wrap: balance;
+}
+h3 {
+  margin: 0;
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.55;
+}
+.note {
+  font-size: 16px;
+}
+.stack {
+  display: block;
+}
+.stack > div {
+  width: 100%;
+}
+.split {
+  align-items: start;
+}
+.price {
+  align-items: center;
+}
+.price a {
+  margin-top: 12px;
+}
+.price dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.price dt,
+.price dd {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #b9b7a9;
+  display: flex;
+  align-items: center;
+}
+.price dd {
+  font: 700 clamp(23px, 2vw, 32px) n;
+  justify-content: flex-end;
+}
+.price dl :nth-child(-n + 2) {
+  color: #b8501f;
+  font-weight: 800;
+  border-top: 2px solid;
+}
+.steps,
+.faq {
+  background: white;
+}
+.split > div:first-child {
+  width: 43%;
+}
+.split > div:last-child,
+.steps ol {
+  width: 52%;
+}
+ol {
+  margin: 0;
+  padding: 0;
+  counter-reset: phase;
+  list-style: none;
+}
+li {
+  position: relative;
+  padding: 0 0 32px 74px;
+  counter-increment: phase;
+}
+li:before {
+  content: counter(phase, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -8px;
+  font:
+    32px s,
+
+    serif;
+  color: #b8501f;
+}
+li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 51px;
+  bottom: 12px;
+  left: 19px;
+  border-left: 1px solid #d4b796;
+}
+li b {
+  font-size: 16px;
+}
+li p,
+.faq p {
+  margin: 6px 0 0;
+}
+li:last-child {
+  padding-bottom: 0;
+}
+.trust,
+.last {
+  background: #1f3a5f;
+  color: white;
+}
+.trust b,
+.last b {
+  color: #ffba7c;
+}
+.columns {
+  display: flex;
+  gap: 5%;
+  margin-top: 40px;
+}
+.columns > * {
+  flex: 1;
+  border-top: 1px solid #b5a68c;
+  padding-top: 24px;
+  margin: 0;
+}
+.columns p {
+  margin-bottom: 0;
+}
+blockquote {
+  font: 21px/1.9 s;
+}
+cite {
+  display: block;
+  font: 600 16px n;
+  margin-top: 20px;
+}
+.faq article {
+  padding: 22px 0;
+  border-top: 1px solid #bbc7cb;
+}
+.faq article:last-child {
+  padding-bottom: 0;
+}
+.faq article:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.last {
+  text-align: center;
+  padding-block: 56px;
+}
+.last h2 {
+  margin: 8px 0;
+}
+.last p {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .split > div:first-child,
+  .split > div:last-child,
+  .steps ol {
+    width: 100%;
+  }
+  .columns {
+    display: block;
+    margin: 0;
+  }
+  .columns > *,
+  .steps ol,
+  .price dl,
+  .faq > div + div {
+    margin-top: 28px;
+  }
+  .price p br,
+  .steps p br,
+  .last p br {
+    display: none;
+  }
+  li {
+    padding-left: 48px;
+  }
+  li:before {
+    font-size: 24px;
+    top: -5px;
+  }
+  li:not(:last-child):after {
+    left: 13px;
+    top: 38px;
+  }
+  .note,
+  li b,
+  cite {
+    font-size: 14px;
+  }
+  blockquote {
+    font-size: 18px;
+  }
+  .last h2 {
+    font-size: clamp(21px, 6.2vw, 34px);
+  }
+  .last p {
+    text-align: left;
+  }
+  .last {
+    padding-block: 38px;
+  }
+  .faq article {
+    padding: 20px 0;
+  }
+  .faq h3 {
+    font-size: 17px;
+  }
+  .price dd {
+    font-size: 22px;
+  }
+  .price a {
+    font-size: 16px;
+  }
+  .columns > * {
+    padding-top: 20px;
+  }
+}
+.trust h2 span {
+  display: inline-block;
+}
+p,
+blockquote {
+  text-wrap: balance;
+}
+.price p br {
+  display: none;
+}
+@media (max-width: 900px) {
+  .trust h2 span {
+    display: block;
+  }
+  .price a,
+  .hero a {
+    padding-inline: 19px;
+  }
+  .trust h3 {
+    font-size: 18px;
+  }
+}
+
+/* 見本の相談欄 */
+select {
+  width: 100%;
+  padding: 12px;
+  display: block;
+  border: 1px solid #9aaab2;
+  color: #1f3a5f;
+  background: #fafafa;
+  font: 16px n;
+}
+.email {
+  font-size: clamp(18px, 2vw, 27px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 港陽市の朝 */
+header,.hero,.trust {background:white}
+header {padding-inline:4%;gap:2%;font-size:clamp(17px,1.6vw,26px)}
+nav {display:flex;gap:2.4vw;margin-left:auto;margin-right:1.4vw}
+nav a, nav a:hover {background:none;color:inherit;font-size:clamp(14px,1vw,18px);padding:10px 0;font-weight:500}
+nav a:hover {color:#b8501f}
+a {border-radius:40px}
+.hero {padding:0;gap:0;display:grid;grid-template-columns:28% 72%;text-align:center}
+.hero img {display:block;width:100%;border-top-left-radius:33% 59%;max-width:none;margin:0}
+.hero b {font-size:clamp(14px,1.1vw,22px);letter-spacing:.12em}
+h1 {writing-mode:vertical-rl;white-space:nowrap;margin:1.6vw auto 2vw;font-size:3.85vw;letter-spacing:.105em;line-height:1.55}
+.hero p {font-size:clamp(14px,1.14vw,23px);line-height:2;margin:0}
+.hero a {font-size:clamp(15px,1.13vw,22px);padding:1em 1.65em;margin-top:1.7vw}
+.trust {color:#1f3a5f;text-align:center;padding-top:55px}
+.trust b {color:#b8501f}
+.trust img {display:block;width:100%;margin:auto}
+.trust .columns {text-align:left;margin-top:0}
+@media(max-width:1060px){
+nav {gap:1.4vw}
+.hero {grid-template-columns:31% 69%}
+.hero img {height:100%;object-fit:cover;object-position:70% center}
+.hero>div {padding-block:20px}
+}
+@media(max-width:900px){
+nav {display:none}
+header {font-size:clamp(13px,4vw,21px)}
+.hero {display:flex;flex-direction:column;position:relative;padding-top:10px}
+.hero>div {display:contents}
+.hero b {order:0;align-self:flex-start;margin-left:6%;font-size:clamp(13px,3.35vw,19px)}
+h1 {position:absolute;left:5%;z-index:1;top:max(12vw,46px);margin:0;font-size:7vw;line-height:1.48}
+.hero img {order:1;width:100%;height:77vw;object-fit:cover;object-position:41% center;border-radius:0;border-top-left-radius:83% 96%;margin-top:30vw}
+.intro {order:2;padding:26px 0 34px}
+.hero p {font-size:16px}
+.hero a {margin-top:18px;font-size:16px}
+.trust img {width:112%;margin-left:-6%}
+}
+
+header > a, .price a, button:disabled {color:#1f3a5f;background:transparent;border:1px solid currentColor}
+header > a:hover,.price a:hover {color:#a13d16}
+.term {white-space:nowrap;word-break:keep-all}
+p,blockquote,h3 {word-break:auto-phrase}
+.trust {overflow:hidden}
+.trust img {mask-image:linear-gradient(to right,transparent,#000 9% 91%,transparent),linear-gradient(transparent,#000 12% 86%,transparent);mask-composite:intersect}
+@media(max-width:600px){.trust img{width:165%;margin-left:-32.5%}}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仕事を探す｜AI社員キット</title>
+<link rel="stylesheet" href="manual.css">
+<script src="nav.js" defer></script>
+<script src="catalog.js" defer></script>
+<script src="jobs.js" defer></script>
+<script src="manual.js" defer></script>
+</head>
+<body class="work">
+<a class="skip" href="#main">本文へ</a>
+<header class="mast"><div class="shell"><a class="brand" href="index.html"><img class="brand-logo" src="assets/next-logo.webp" width="88" height="101" alt="NEXT"><span>AI社員キット<small>使い方ガイド</small></span></a>
+<nav aria-label="目次"><a href="index.html">はじめ方</a><a href="work.html" aria-current="page">仕事を探す</a><a href="team.html">AIの担当</a><a href="safety.html">安心のしくみ</a><a href="updates.html">モデルと更新</a><a href="help.html">困ったとき</a></nav></div></header>
+<main id="main" class="shell">
+<header class="intro"><p class="kicker">仕事を探す</p><h1>何を頼みたいですか？</h1>
+  <p class="work-guide"><a href="index.html#gallery">ソラナミ住建の仕事を10点の見本で見る</a></p>
+  <ol class="work-how"><li>244件の仕事と、よく使う34の依頼例から探せます。</li><li>一言をコピーして、資料があれば一緒に送ります。足りないことだけ、AIがまとめて聞きます。</li></ol>
+</header>
+<section class="finder" aria-label="仕事の絞り込み">
+  <label for="query">仕事の言葉で探す</label>
+  <div class="searchline"><input type="search" id="query" placeholder="例：チラシ、143"><button type="button" id="clear" class="button secondary">消去</button></div>
+  <p class="note">「お礼のメールを送りたい」のように、<span class="phrase">文でも探せます。</span></p>
+  <div class="filters" id="filters" role="group" aria-label="仕事の場面"></div>
+</section>
+<details class="requirements"><summary>資料の準備と、迷ったときの頼み方</summary>
+<p class="work-guide-note">キットの「仕事の型」には、作る手順と仕上がりを確認する基準が入っています。短く頼んでも、AIは当てはまる型を使って進めます。</p>
+<p class="say">［誰に向けて］［何を作るか］を頼みたい。添付した［資料］を使って、［必ず確認したい点］も確かめて。</p><ul>
+<li>建築の申請に使う様式では、提出先と指定原本の添付が必要です。AIは未記入の様式と版を照合します。提出は人が行います。</li>
+<li>予約する流れを確かめる仕事では、予約条件・入力項目の資料を添付します。動作確認には、お客さまに影響しない試験用の環境も必要です。</li>
+<li>動画は、使ってよい映像を添付すると仕上がりの点検を頼めます。実写が必要で足りない場合は、必要な場面・字幕・長さを一覧にします。</li>
+<li>画像生成にはCodexの内蔵機能だけを使います。Claudeでは手持ちの素材を渡すか、画像の依頼文をCodexに引き継ぎます。実在の人に似せる依頼は扱いません。</li></ul></details>
+<header class="work-heading"><h2 id="result-title">よくある仕事</h2><p id="result-count" class="result-count" role="status"></p></header>
+<p class="note" id="partial" hidden>一部の言葉が当てはまる仕事を表示しています。</p>
+<div id="results" class="results"></div>
+<div id="empty" class="empty" hidden><strong>ここにない仕事もそのまま頼めます。</strong><p>下の近い仕事を開くか、［ ］を埋めて会話で頼んでください。</p><div id="suggestions" class="suggestions" aria-label="近い仕事"></div><p class="say">［仕事の名前］を頼みたい。［誰に向けて］［どんな形で必要か］を伝えます。足りない情報があれば先に聞いて。</p></div>
+<button type="button" id="more" class="button secondary more" hidden>続きの仕事を表示</button>
+<p id="copy-status" class="sr-only" role="status"></p>
+<noscript><p>仕事を検索するにはブラウザでJavaScriptを有効にしてください。ほかのページはそのまま読めます。</p></noscript>
+<template id="work-card"><article class="job"><header><p class="job-category"></p><h3></h3></header><dl><dt>こう頼む</dt><dd class="prompt"></dd><dt>聞かれること・準備するもの</dt><dd class="prepare"></dd><dt>出来上がるもの</dt><dd class="output"></dd><dt class="check-label">使う型・手順</dt><dd class="guide"></dd></dl><button type="button" class="button secondary copy">頼み方をコピー</button></article></template>
+
+</main>
+<footer><div class="shell"><div class="footer-identity"><img src="assets/next-logo.webp" width="88" height="101" alt="NEXTのシールドロゴ"><span>株式会社NEXT</span></div><span class="footer-guide">AI社員キットの使い方</span><a href="index.html">はじめ方へ戻る</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "claude": {
+    "model": "claude-sonnet-5-5",
+    "cli": "2.1.347 (Claude Code)",
+    "kit": "c7d5ddc16cf082415341761227d86dd1efc59d5f",
+    "scoring": "2f-583734b",
+    "sources": {
+      "real": "2ccaa6954f5ed270aaaa24d067174a9e3033342e",
+      "skills-on": "f8e25d74d83ccba944c4e7b55393aa79cc73b3fe",
+      "refine": "1150eb8be7ea220ad18e3cc0f6a7b0c756a85e4b",
+      "review_reference": "1150eb8be7ea220ad18e3cc0f6a7b0c756a85e4b"
+    },
+    "on": {
+      "001": true,
+      "109": true,
+      "128": true,
+      "051": true,
+      "022": false,
+      "164": true,
+      "064": true,
+      "197": true,
+      "180": false,
+      "A022": true,
+      "A051": true,
+      "B051": false
+    },
+    "off": {
+      "001": false,
+      "109": true,
+      "128": false,
+      "051": true,
+      "022": false,
+      "164": false,
+      "064": true,
+      "197": true,
+      "180": true
+    },
+    "retest": {
+      "scoring": "full+price-v3+shipping-v4",
+      "review_reference_scoring": "2f-583734b",
+      "slots": 43,
+      "passed": 36
+    }
+  },
+  "codex": {
+    "model": "gpt-6.3-astra",
+    "cli": "codex-cli 0.177.4",
+    "kit": "c7d5ddc16cf082415341761227d86dd1efc59d5f",
+    "scoring": "2f-583734b",
+    "sources": {
+      "real": "2ccaa6954f5ed270aaaa24d067174a9e3033342e",
+      "skills-on": "f8e25d74d83ccba944c4e7b55393aa79cc73b3fe",
+      "refine": "1150eb8be7ea220ad18e3cc0f6a7b0c756a85e4b",
+      "review_reference": "1150eb8be7ea220ad18e3cc0f6a7b0c756a85e4b"
+    },
+    "on": {
+      "001": true,
+      "109": true,
+      "128": true,
+      "051": true,
+      "022": true,
+      "164": true,
+      "064": true,
+      "197": false,
+      "180": true,
+      "097": true,
+      "A022": true,
+      "A051": false,
+      "B051": true
+    },
+    "off": {
+      "001": true,
+      "109": false,
+      "128": false,
+      "051": false,
+      "022": false,
+      "164": false,
+      "064": true,
+      "197": true,
+      "180": true
+    },
+    "retest": {
+      "scoring": "full+price-v3+shipping-v4",
+      "review_reference_scoring": "2f-583734b",
+      "slots": 37,
+      "passed": 25
+    }
+  }
+}

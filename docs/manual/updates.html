@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデルと更新｜AI社員キット</title>
+<link rel="stylesheet" href="manual.css">
+<script src="nav.js" defer></script>
+
+</head>
+<body class="updates">
+<a class="skip" href="#main">本文へ</a>
+<header class="mast"><div class="shell"><a class="brand" href="index.html"><img class="brand-logo" src="assets/next-logo.webp" width="88" height="101" alt="NEXT"><span>AI社員キット<small>使い方ガイド</small></span></a>
+<nav aria-label="目次"><a href="index.html">はじめ方</a><a href="work.html">仕事を探す</a><a href="team.html">AIの担当</a><a href="safety.html">安心のしくみ</a><a href="updates.html" aria-current="page">モデルと更新</a><a href="help.html">困ったとき</a></nav></div></header>
+<main id="main" class="shell">
+<header class="intro"><p class="kicker">モデルと更新</p><h1>新しい知らせが出たら</h1><p class="lead">キットの新しい版と、AIの頭脳（モデル）の変更を知らせます。キットを更新する時と、仕事のやり方を見直す時では、頼む言葉が違います。</p></header>
+<div class="duo update-panels">
+ <section class="panel" id="kit-update"><h2>キットを更新する</h2>
+ <p class="notice-example">新しい版があります<wbr><span class="phrase">（仕事の記録を改善）。</span><wbr>入れる時は<wbr><span class="phrase">「AI社員を最新にして」</span>と言ってください</p>
+ <p>導入時に「版の通知を受けたい」と頼むと、専用フォルダでAIを使い始めた時に、新しい版ごとに、このようなお知らせが一度だけ出ます。かっこの中は変更の一行説明です。</p>
+ <ol class="short-list">
+  <li>入れたい時に<strong class="phrase">「AI社員を最新にして」</strong>と頼みます。この一言で更新を了承した扱いになります。Codexで更新するには、あなたが通信を許可する必要があります。</li>
+  <li>配布元から届いた版かどうかを署名で確かめます。署名が合わなければ入れません。確認できたら、手を加えていない共通の仕事の型や担当の定義、共通のモデル基準を入れ替えます。手直し、会社の記録や物差し、許可の設定はそのままです。</li>
+  <li>結果を聞き、新しい会話を始めます。戻せる控えがある時は<strong class="phrase">「AI社員を前の版に戻して」</strong>で一つ前へ戻せます。更新後の手直しも残ります。</li>
+ </ol>
+ <p class="note">更新と復元は、署名付きの試験用データで処理を確認しました。会話で一言頼んでから終わるまでの一連の操作と、Windowsでの動作は未確認です。</p>
+ </section>
+ <section class="panel"><h2>モデルを見直す</h2>
+ <p class="notice-example">新しいモデルです。AI社員の見直しを勧めます</p>
+ <p>モデル変更の知らせが出たら、今の仕事の型で大丈夫か、いつもの会話で相談できます。</p>
+ <blockquote class="say">AI社員を見直す。試す内容と回数、時間、利用量、どのAIに結果を点検させるかを先に教えて。</blockquote>
+ <ol class="short-list"><li>準備するものと費用の目安を聞き、試すか決めます。了承すると架空の資料で比較します。</li><li>比較結果を読みます。仕事の型を外す・直す場合は、変更点と戻し方を見て別に了承します。</li></ol>
+ </section>
+</div>
+<section class="section narrow" id="older-kit"><h2>以前の版を入れた方へ</h2>
+<p>「KIT_VERSION.txt の版を教えて」と聞いてください。第1版（1）は更新できるファイルが固定されているため、第4版への移行時に一度だけ入れ直しが必要です。長い英数字（コミットID）だけの旧方式も同じ手順です。</p>
+<p>第2版以降のMacでは、共通の仕事の型や担当が増減しても入れ直しは不要です。「AI社員を最新にして」と頼むと、新旧の署名付き一覧を比べ、新しいものを追加し、廃止されたものは配布時のままのファイルだけを取り除きます。手直しや同名の自作ファイルは残します。Windowsはこの更新機能の対象外です。</p>
+<p>見本10点と会社設定のひな形は署名更新の対象外です。第1〜3版から新しい見本を入れる方と旧方式の方は次の手順で入れ直してください。</p>
+<ol class="short-list">
+ <li><a href="index.html#start">はじめ方</a>に沿って、新しい空の専用フォルダに入れ直します。前のフォルダは控えとして残します。</li>
+ <li>会社の記録、物差し、信頼のはしごを移します。古い設定や更新用ファイルは移しません。会社の約束や仕事の型は新旧を見比べ、手直しだけを新しい方に移してください。</li>
+</ol>
+</section>
+<section class="section notice-guide"><h2>通知が見えないとき</h2>
+<p class="notice-platform"><strong>通知の表示はMacのみ確認済みです。</strong> Windowsは未確認です。</p>
+<div class="duo">
+ <p>初期状態では版の自動確認はオフです。第1版から移る方は<a href="#older-kit">入れ直しの手順</a>を確認してください。専用フォルダで開き、開始時の通知を許可してください。Macの文字で操作する画面では、Claude Codeの起動時、Codexの最初の入力を送った時に表示を確認しました。通信できなければ、版の知らせは出ません。</p>
+ <p>同じフォルダで一度表示された版の知らせは繰り返しません。モデルの知らせも、同じフォルダ・アプリ・モデル名で一度です。見逃したときも、会話で更新や見直しを頼めます。</p>
+</div>
+<details class="technical-note"><summary>通知に使うアプリやソフトの補足</summary><p>確認したCodexはCLI版です。通知にはPython 3などを使います。</p></details>
+</section>
+
+<section class="book"><h2>新しい機能のお知らせを受け取ったら</h2><p>株式会社NEXTは、新しいモデルと新しい機能を毎日確認し、試験に通ったものだけをお知らせします。通知を希望した場合に、署名付きの版のお知らせでご案内します。「新機能を確認して。うちの仕事で試せるものは？」と頼むと、公式の更新情報と利用条件を調べます。自動では有効にしません。会社の設定と見本帳は署名更新の対象外です。</p></section></main>
+<footer><div class="shell"><div class="footer-identity"><img src="assets/next-logo.webp" width="88" height="101" alt="NEXTのシールドロゴ"><span>株式会社NEXT</span></div><span class="footer-guide">AI社員キットの使い方</span><a href="index.html">はじめ方へ戻る</a></div></footer>
+</body>
+</html>

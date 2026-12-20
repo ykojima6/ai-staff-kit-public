@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安心のしくみ｜AI社員キット</title>
+<link rel="stylesheet" href="manual.css">
+<script src="nav.js" defer></script>
+
+</head>
+<body class="safety">
+<a class="skip" href="#main">本文へ</a>
+<header class="mast"><div class="shell"><a class="brand" href="index.html"><img class="brand-logo" src="assets/next-logo.webp" width="88" height="101" alt="NEXT"><span>AI社員キット<small>使い方ガイド</small></span></a>
+<nav aria-label="目次"><a href="index.html">はじめ方</a><a href="work.html">仕事を探す</a><a href="team.html">AIの担当</a><a href="safety.html" aria-current="page">安心のしくみ</a><a href="updates.html">モデルと更新</a><a href="help.html">困ったとき</a></nav></div></header>
+<main id="main" class="shell">
+<header class="intro"><p class="kicker">安心のしくみ</p><h1>AIが案を作り、<wbr><span class="phrase">人が決める</span></h1><p class="lead">AIは、案と根拠をあなたに渡します。外に出す内容や、お金とデータを動かす判断は、あなたの仕事です。</p></header>
+<p class="note"><a href="#standards">自社の物差しを残す</a>・<a href="#trust">信頼のはしごで任せる範囲を決める</a></p>
+<section class="guardrails" aria-labelledby="guard-heading">
+<h2 id="guard-heading">AIに任せない6つの操作</h2>
+<table class="permission-table" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">操作</th><th role="columnheader" scope="col">AIがすること</th><th role="columnheader" scope="col">人がすること</th><th role="columnheader" scope="col">止め方</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">メール送信</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>宛先と文面を見せる</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>宛先を確かめて送る</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span><p class="guard-rule"><span class="phrase">決まった送信方法を</span><wbr><span class="phrase">拒否する設定です。</span></p><details class="guard-commands"><summary>対象の例</summary><p>mail、Send-MailMessage</p></details></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">公開</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>内容と公開先を見せる</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>公開範囲を決めて公開する</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span><p class="guard-rule"><span class="phrase">決まった公開方法を</span><wbr><span class="phrase">拒否する設定です。</span></p><details class="guard-commands"><summary>対象の例</summary><p>変更の送信（git push）、GitHubでの公開版作成、npmへの公開</p></details></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">支払い</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>支払先と金額を示す</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>金額を確かめて支払う</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span><p class="guard-rule"><span class="phrase">対象の決済操作を</span><wbr><span class="phrase">拒否する設定です。</span></p><details class="guard-commands"><summary>対象の例</summary><p>決済サービスStripeを操作する命令</p></details></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">削除</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>消えるものと影響を伝える</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>必要な控えを取って削除する</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span><p class="guard-rule">対象のファイルやフォルダの削除を<wbr><span class="phrase">拒否する設定です。</span></p><details class="guard-commands"><summary>対象の例</summary><p>rm、Remove-Item。CodexではWindowsのdelなども設定の対象です。</p></details></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">権限の追加</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>どの機能に何の許可が要るかを伝え、止まる</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>頼んだ操作かを確認し、許可の要否を決める</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span>追加の許可が必要なら、そこで止まって人に確認するようAIに指示しています。</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">社内情報の外部送信</th><td role="cell"><span class="cell-label" aria-hidden="true">AIがすること</span>外部に送らず止まる</td><td role="cell"><span class="cell-label" aria-hidden="true">人がすること</span>社内の決まりに沿って扱う</td><td role="cell"><span class="cell-label" aria-hidden="true">止め方</span>一部の通信は設定で制限し、社内情報を送らずに止まるようAIにも指示しています。</td></tr>
+  </tbody>
+</table>
+<p class="scope-note"><strong>制限が届く範囲</strong>　ブラウザや別の連携を使う操作には、アプリの制限が効かないことがあります。作業フォルダ内の削除も一律には防げません。大切な原本は専用フォルダの外に置き、コピーで作業してください。</p>
+</section>
+<div class="duo checks">
+ <section class="panel"><h2>アプリの設定で止まる</h2><p>Claudeでは、決められた方法でのメール送信や削除などを拒否し、一部の通信は許可を聞きます。Codexでは作業場所を制限し、そこから外に出て行う操作に、拒否や確認の決まりがかかります。</p></section>
+ <section class="panel accent"><h2>AIが約束に沿って止まる</h2><p>AIは送信・公開・支払い・削除を人に引き渡し、別の方法で進めたり勝手に許可を広げたりしないよう指示されています。会話で聞かれた時も、アプリに確認が出た時も、内容を見て判断します。</p></section>
+</div>
+<div class="duo safety-tips"><section class="section"><h2>許可を求められたとき</h2><p>対象や影響を読み、頼んだ範囲と照らします。分からない許可や、頼んでいない操作は断ってください。</p><blockquote class="say">何をどこまで変えますか？対象と影響を、実行する前に教えて。</blockquote></section>
+<section class="section"><h2>決めたことを残す</h2><p>決定した後、記録と事務に「記録に残して」と頼みます。AIは確定した内容、理由、日付、担当の役割、見直す条件を、専用フォルダの記録用の場所に新しいファイルで保存します。AIが返す保存先と読み戻した内容を確認してください。</p>
+<blockquote class="say">説明会の案内は税込表示にすると決めた。理由と、金額が変わったら見直すことを記録に残して。</blockquote>
+<p>提案段階の話と決定は分けます。変更したら前の記録を参照して新しく残します。会話全体を自動で保存する記録ではありません。秘密や個人情報は渡さず、残さないでください。</p>
+</section></div>
+<div class="duo safety-tips">
+<section class="section" id="standards"><h2>自社の物差し</h2>
+<p>あなたが認めた良い例と避けたい例を、理由と使う範囲、例外と一緒に残せます。AIは似た仕事で参考にし、今回の依頼と食い違えば確認します。</p>
+<blockquote class="say">社内の締切案内の物差しに追加して。良い例は「金曜の正午までに記入してください」。避けたい例は「なるべく早く」。理由は、期限が一読で分かるから。期限が未定なら「未定」と書いて。</blockquote>
+<p class="note">例に実名やお客さまの情報が出てくる場合は、架空のものに置き換えます。</p>
+</section>
+<section class="section" id="trust"><h2>信頼のはしご</h2>
+<p>どの仕事も下書きから始め、仕事ごとに任せる範囲を決めます。</p>
+<ol class="short-list">
+ <li><strong>第1段</strong>　下書きをあなたに渡し、作業記録を残します。</li>
+ <li><strong>第2段</strong>　指定した仕事の下書きと照合結果を、専用フォルダに新しく保存できます。</li>
+ <li><strong>第3段</strong>　指定した保存先で、次回分の整理と社内用の完成候補まで進められます。元のファイルは残します。</li>
+</ol>
+<p>段は自動では上がりません。「作業記録を見せて」と頼んで直しと未確認の点を読み、あなたが仕事の範囲を伝えた時だけ一段上がります。</p>
+<blockquote class="say">週報だけ第2段にして。下書きと照合結果は、専用フォルダの週報用の場所に新しく保存して。</blockquote>
+<p>「週報を第1段に戻して」で、いつでも下書きまでに戻せます。</p>
+<p class="scope-note"><strong>どの段でも、お金を動かすこと、送信、削除、公開は、毎回あなたが確認し、あなた自身が行います。</strong></p>
+</section>
+</div>
+
+</main>
+<footer><div class="shell"><div class="footer-identity"><img src="assets/next-logo.webp" width="88" height="101" alt="NEXTのシールドロゴ"><span>株式会社NEXT</span></div><span class="footer-guide">AI社員キットの使い方</span><a href="index.html">はじめ方へ戻る</a></div></footer>
+</body>
+</html>
