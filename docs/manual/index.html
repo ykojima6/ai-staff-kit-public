@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>はじめ方｜AI社員キット</title>
 <link rel="stylesheet" href="manual.css">
+<script src="start.js" defer></script>
 <script src="nav.js" defer></script>
 
 </head>
@@ -72,14 +73,39 @@
 <p>個人情報や社外秘を除いた過去の資料を一枚添えて、こう頼みます。三枚あると、いつもの決まりと一度限りの工夫を分けやすくなります。</p>
 <blockquote class="say">色と文字の使い方、口調、情報の順番を見せて。私が選んだものだけ、会社の基準として残して。</blockquote>
 <p>何から任せるか迷ったら、部署と仕事、滞っている所を伝えてください。<a href="team.html">7席の担当</a>から、下書きを任せる相手と、人が確認する点を提案します。</p></section>
-<section class="book" id="start"><p class="eyeline">MAC</p><h2>両方のアプリに一度で入れる</h2>
-<p>Python 3.9 以降のあるMacで、<a href="https://github.com/ykojima6/ai-staff-kit-public/blob/main/INSTALL.md">置くものと権限</a>を確認します。<a href="https://github.com/ykojima6/ai-staff-kit-public/archive/refs/heads/main.zip">キットのZIP</a>を展開したフォルダでターミナルを開き、次の一行を実行します。</p>
-<pre>python3 install.py</pre>
-<p>Claude Code と Codex でホームの「AI-Staff」を開き、設定を確認します。再実行しても上書きしません。外すときは作業を閉じ、同じ場所で <code>python3 install.py --remove</code> を実行します。会社の記録は控えに残ります。</p></section>
-<details class="technical-note"><summary>補足　会話で一つのアプリに入れる場合</summary><p>Claude Code または Codex に<a href="https://github.com/ykojima6/ai-staff-kit-public/blob/main/INSTALL.md">導入ページ</a>のリンクを渡し、「見本10点を含めて入れて。置く場所と権限を先に教えて」と頼みます。空の専用フォルダと内容を確認してから了承してください。</p></details>
+<section class="book" id="start">
+<p class="eyeline">GET STARTED　 /　 MAC</p>
+<h2>AIに導入を任せる</h2>
+<p>MacにClaudeかCodexのデスクトップアプリを入れ、ログインしてください。<span class="keep">Python 3.9以降</span>が必要です。</p>
+<p class="mac-only">スマホでご覧の方は、このページをMacで開いて操作してください。</p>
+<ol class="install-flow">
+<li>「導入」を押し、ブラウザでアプリを開く許可を求められたら、アプリ名を確認します。</li>
+<li>入力欄をスクロールして全文を読み、納得してからEnterを押します。</li>
+<li>通信や書き込みの許可を求められたら、目的を読んで判断します。</li>
+<li>完了後はホームの<span class="keep">「AI-Staff」</span>を開き直し、信頼するかを選びます。<span class="keep">Codexでは /hooks も確認します。</span></li>
+</ol>
+<p><a href="https://github.com/ykojima6/ai-staff-kit-public/blob/main/INSTALL.md">置くものと権限を確認する</a></p>
+<div class="launch-panel">
+<fieldset><legend>依頼するアプリ</legend>
+<label><input type="radio" name="client" value="claude" checked>Claude Code <small>デスクトップ</small></label>
+<label><input type="radio" name="client" value="codex">Codex <small>デスクトップ</small></label></fieldset>
+<p id="how" aria-live="polite"><span id="claude-note">「導入」でClaudeのCode画面が開きます。入力欄の上に「このプロンプトを実行する前にご注意ください」と出ても正常です。</span><span id="codex-note" hidden>ブラウザに<span class="keep">「ChatGPT.app を開きますか？」</span>と出ることがあります。直前のプロジェクトのフォルダで開いても、キットを置くのはホームの<span class="keep">「AI-Staff」</span>だけです。</span></p>
+<div class="actions"><a id="launch" class="button primary" hidden>導入</a>
+<button type="button" class="button secondary" id="copy-install" disabled>プロンプトをコピー</button></div>
+<p id="feedback" role="status"></p>
+<p>開かないときや依頼文が途中で切れたときは、コピーした文を<span id="client-name">ClaudeデスクトップのCode画面</span>の新しい会話に貼ってください。</p>
+<a href="install-prompt.txt">導入の依頼文を読む</a>
+</div>
+<p>実行の許可を求められる回数は設定によって変わります。導入済みのMacで試したところ、Codexでは取得・検証・導入の前に1回、Claudeでは0回でした。</p>
+<p>最初のひと言は「会社の型を作りたい」。<a class="keep" href="help.html">途中で止まったとき</a></p>
+<details id="remove" class="technical-note"><summary>やめるとき</summary>
+<p>作業を閉じて、別の会話に解除の依頼文を貼ってください。会社の記録は控えに残ります。</p>
+<button class="button secondary" type="button" id="copy-remove" disabled>解除のプロンプトをコピー</button>
+<a href="remove-prompt.txt">解除の依頼文を読む</a><p id="remove-feedback" role="status"></p></details>
+</section>
 <div class="callout"><strong>最後に決めるのは、あなたです。</strong><p>AIは案を用意します。方針と最終稿を決め、送信・公開・支払い・削除を行うのは人です。</p><a href="safety.html">確認と記録のしくみを見る</a></div>
 
-<aside class="tested"><h2>動作を確認した範囲</h2><p>Macで、Claude CodeとCodexの文字で操作する画面に通知が出ることを確認しました。署名付きの試験用データで、更新と復元の処理も試しています。アプリの画面で一言頼むところから更新が終わるまでの一連の操作と、Windowsでの動作は未確認です。<a href="updates.html">モデルと更新の手順を見る</a></p></aside>
+<aside class="tested"><h2>動作を確認した範囲</h2><p>MacのChromeから起動中のClaudeとCodexに依頼文が入ることを確認しました。導入と再実行は別の試験用フォルダで確認しています。通知は両製品のターミナル版で、更新と復元は署名付きの試験データで確認しました。アプリ終了時の起動、Safari、Windows、アプリでの更新の通し操作は未確認です。<a href="updates.html">モデルと更新の手順を見る</a></p></aside>
 </main>
 <footer><div class="shell"><div class="footer-identity"><img src="assets/next-logo.webp" width="88" height="101" alt="NEXTのシールドロゴ"><span>株式会社NEXT</span></div><span class="footer-guide">AI社員キットの使い方</span><a href="index.html">はじめ方へ戻る</a></div></footer>
 </body>

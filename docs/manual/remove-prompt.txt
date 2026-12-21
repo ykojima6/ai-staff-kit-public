@@ -1,0 +1,46 @@
+このMacでAI社員キットを解除してください。コマンドは私に入力させず、毎回実行前に何をするか一言で説明してください。通信・書き込み・コマンド実行に許可が必要なら、用途と対象を説明して私に許可を求めてください。許可されたら同じ操作を続け、拒否されたら中止してください。信頼や権限は代わりに選ばないでください。sudo、パスワード入力、全体設定の変更は禁止。書き込みは新しい一時フォルダとホーム直下のAI-Staff、解除用の控え（AI-Staff-backup-で始まるフォルダ）だけです。
+
+まず uname -s が Darwin か確認し、違えば止めてください。次に python3 --version で3.9以上を確認してください。使えなければ、ターミナルで xcode-select --install を実行して画面に従い開発ツールを入れる方法を短く案内し、私の操作を待ってください。
+
+公式の第4版を取り直して導入用ファイルと署名を確認し、解除します。次の python3 から最後の PY までを一つのコマンドとしてそのまま実行してください。許可待ち以外で失敗したら確認を省いたり別の方法で続けたりせず、理由を短く伝えて止めてください。同名の別フォルダがあれば何も動かさず、私に移動を頼んでください。リンクは触らないでください。
+
+python3 -I -B - <<'PY'
+from pathlib import Path
+import tempfile, subprocess, hashlib, zipfile, runpy, os, sys
+def check(ok, reason):
+    if not ok:
+        raise SystemExit(reason)
+home = Path.home().resolve()
+dest = home / "AI-Staff"
+url = "https://github.com/ykojima6/ai-staff-kit-public/archive/refs/heads/main.zip"
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    archive = root / "kit.zip"
+    subprocess.run(["curl","-q","-fsSL","--proto","=https","--max-time","180","-o",str(archive),url],check=True)
+    with zipfile.ZipFile(archive) as z:
+        names = sorted(n for n in z.namelist() if not n.endswith("/") and n not in ("ai-staff-kit-public-main/docs/manual/install-prompt.txt","ai-staff-kit-public-main/docs/manual/remove-prompt.txt"))
+        digest = hashlib.sha256()
+        for n in names:
+            digest.update(n.encode()+bytes(1)+hashlib.sha256(z.read(n)).digest())
+        check(digest.hexdigest()=="4d0aff7048324d0c1fd8af05c4ebda683363cc094fa5b0ef65bfae380bc7fef4","配布内容が変わっています。最新の依頼文を配布元に確認してください")
+        z.extractall(root, names)
+    kit = root / "ai-staff-kit-public-main"
+    api = runpy.run_path(str(kit/"evals/notice.py"))
+    _, data = api["current"]()
+    check(data["files"]=={p:(kit/p).read_text(encoding="utf-8") for p in api["FILES"]},"署名対象が一致しません")
+    print("導入用ファイル・署名・版を確認",data["version"],flush=True)
+    result = subprocess.run([sys.executable,"-I","-B","install.py","--remove"],cwd=kit,env=dict(os.environ,HOME=str(home),PYTHONDONTWRITEBYTECODE="1"),stdout=subprocess.PIPE,text=True)
+    print(result.stdout.strip())
+    check(result.returncode==0,"処理を中止しました")
+    check(not os.path.lexists(dest),"解除を確認できません")
+    if result.stdout.startswith("解除しました"):
+        backup = Path(result.stdout.strip().split("控え ",1)[1])
+        check(backup.is_dir() and (backup/".ai-staff-install").is_file(),"控えを確認できません")
+        print("控えを確認",backup)
+    else:
+        check(result.stdout.startswith("解除済み"),"結果を確認できません")
+check(not root.exists(),"一時フォルダが残っています")
+print("一時フォルダを片付けました")
+PY
+
+解除した場合は控えの場所と、会社資料として大切に保管することだけを短く伝えてください。すでに解除済みならその旨だけ伝えてください。

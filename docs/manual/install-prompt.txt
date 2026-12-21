@@ -1,0 +1,46 @@
+このMacでAI社員キットを導入してください。コマンドは私に入力させず、毎回実行前に何をするか一言で説明してください。通信・書き込み・コマンド実行に許可が必要なら、用途と対象を説明して私に許可を求めてください。許可されたら同じ操作を続け、拒否されたら中止してください。信頼や権限は代わりに選ばないでください。sudo、パスワード入力、全体設定の変更は禁止。書き込みは新しい一時フォルダ（ホーム直下に作る一時作業フォルダを含む）とホーム直下のAI-Staffだけです。
+
+まず uname -s が Darwin か確認し、違えば止めてください。次に python3 --version で3.9以上を確認してください。使えなければ、ターミナルで xcode-select --install を実行して画面に従い開発ツールを入れる方法を短く案内し、私の操作を待ってください。
+
+公式の第4版を取り直して導入用ファイルと署名を確認し、導入します。次の python3 から最後の PY までを一つのコマンドとしてそのまま実行してください。許可待ち以外で失敗したら確認を省いたり別の方法で続けたりせず、理由を短く伝えて止めてください。同名の別フォルダがあれば何も動かさず、私に移動を頼んでください。リンクは触らないでください。
+
+python3 -I -B - <<'PY'
+from pathlib import Path
+import tempfile, subprocess, hashlib, zipfile, runpy, os, sys
+def check(ok, reason):
+    if not ok:
+        raise SystemExit(reason)
+home = Path.home().resolve()
+dest = home / "AI-Staff"
+url = "https://github.com/ykojima6/ai-staff-kit-public/archive/refs/heads/main.zip"
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    archive = root / "kit.zip"
+    subprocess.run(["curl","-q","-fsSL","--proto","=https","--max-time","180","-o",str(archive),url],check=True)
+    with zipfile.ZipFile(archive) as z:
+        names = sorted(n for n in z.namelist() if not n.endswith("/") and n not in ("ai-staff-kit-public-main/docs/manual/install-prompt.txt","ai-staff-kit-public-main/docs/manual/remove-prompt.txt"))
+        digest = hashlib.sha256()
+        for n in names:
+            digest.update(n.encode()+bytes(1)+hashlib.sha256(z.read(n)).digest())
+        check(digest.hexdigest()=="4d0aff7048324d0c1fd8af05c4ebda683363cc094fa5b0ef65bfae380bc7fef4","配布内容が変わっています。最新の依頼文を配布元に確認してください")
+        z.extractall(root, names)
+    kit = root / "ai-staff-kit-public-main"
+    api = runpy.run_path(str(kit/"evals/notice.py"))
+    _, data = api["current"]()
+    check(data["files"]=={p:(kit/p).read_text(encoding="utf-8") for p in api["FILES"]},"署名対象が一致しません")
+    print("導入用ファイル・署名・版を確認",data["version"],flush=True)
+    result = subprocess.run([sys.executable,"-I","-B","install.py"],cwd=kit,env=dict(os.environ,HOME=str(home),PYTHONDONTWRITEBYTECODE="1"),stdout=subprocess.PIPE,text=True)
+    print(result.stdout.strip())
+    check(result.returncode==0,"処理を中止しました")
+    check(result.stdout.startswith(("Claude Code と Codex","導入済みです")) and dest.is_dir(),"導入先を確認できません")
+    for folder in (".agents",".claude"):
+        check(all((dest/folder/"skills"/s/"SKILL.md").is_file() for s in api["SKILLS"]),"スキルが不足しています")
+    for app in ("claude","codex"):
+        check(all((dest/("."+app)/"agents"/Path(p).name).is_file() for p in data["files"] if p.startswith("agents/"+app+"/")),"担当が不足しています")
+    check(len(list((dest/"samples").glob("[0-9][0-9]-*/brief.md")))==10,"見本を確認できません")
+    print("導入先を確認",dest)
+check(not root.exists(),"一時フォルダが残っています")
+print("一時フォルダを片付けました")
+PY
+
+「このフォルダを開いてください」は新規導入、「導入済みです」は既存のままです。成功したら該当する結果を一言で示し、私がする次のことだけを短く順番に伝えてください。アプリでホームのAI-Staffを開き直す。信頼するか自分で選ぶ。Codexなら /hooks も自分で読んで許可を判断する。最後に「会社の型を作りたい」と話しかける。
