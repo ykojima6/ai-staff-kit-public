@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as tmp:
         digest = hashlib.sha256()
         for n in names:
             digest.update(n.encode()+bytes(1)+hashlib.sha256(z.read(n)).digest())
-        check(digest.hexdigest()=="4d0aff7048324d0c1fd8af05c4ebda683363cc094fa5b0ef65bfae380bc7fef4","配布内容が変わっています。最新の依頼文を配布元に確認してください")
+        check(digest.hexdigest()=="a1a31ccf1a1214291080ca60b2af14d54800cc5ab576cce0be319b1b8869a6ea","配布内容が変わっています。最新の依頼文を配布元に確認してください")
         z.extractall(root, names)
     kit = root / "ai-staff-kit-public-main"
     api = runpy.run_path(str(kit/"evals/notice.py"))
